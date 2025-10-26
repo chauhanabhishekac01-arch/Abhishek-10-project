@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mussoorie</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #f4f4f4, #e0f7fa);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    #navbar {
+      background: linear-gradient(90deg, #2E8B57, #3CB371);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    #buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 18px;
+      background: linear-gradient(145deg, #ffffff, #d0f0c0);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(145deg, #d0f0c0, #ffffff);
+      transform: scale(1.05);
+    }
+
+    /* Main Image */
+    #image-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 90vh;
+      margin-top: 70px; /* navbar height */
+      overflow: hidden;
+    }
+
+    #logo {
+      width: 100%;
+      max-height: 90%;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #overlay-text {
+      position: absolute;
+      font-family: 'Lobster', cursive;
+      font-size: 64px;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      pointer-events: none;
+      animation: floatFadeIn 2s ease forwards, glowPulse 3s ease-in-out infinite alternate;
+      background: white;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes floatFadeIn {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes glowPulse {
+      0% { text-shadow: 2px 2px 15px rgba(0,0,0,0.7), 0 0 10px rgba(255,255,255,0.2); }
+      100% { text-shadow: 2px 2px 15px rgba(0,0,0,0.7), 0 0 30px rgba(255,255,255,0.8); }
+    }
+
+    /* Info Section */
+    #info {
+      max-width: 90%;
+      margin: 50px auto;
+      padding: 20px;
+      font-size: 18px;
+      line-height: 1.6;
+      background: linear-gradient(145deg, #ffffff, #d0f0c0);
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Top Attractions Section */
+    #top5p {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .top5-item {
+      display: flex;
+      background: linear-gradient(145deg, #ffffff, #c0f0ff);
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .top5-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .top5-item img {
+      width: 50%;
+      object-fit: cover;
+    }
+
+    .top5-item .text {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .top5-item h1 {
+      font-family: 'Lobster', cursive;
+      font-size: 32px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .top5-item p {
+      font-size: 16px;
+      color: #555;
+      margin: 5px 0;
+    }
+
+    .top5-item .stats {
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 10px;
+    }
+
+    /* Alternate layout for even items */
+    .top5-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .top5-item {
+        flex-direction: column !important;
+        text-align: center;
+      }
+      .top5-item img {
+        width: 100%;
+      }
+      .top5-item .text {
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #overlay-text {
+        font-size: 36px;
+      }
+      .top5-item h1 {
+        font-size: 28px;
+      }
+      .top5-item p, .top5-item .stats {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar">
+    <div id="buttons">
+     <button onclick="window.location.href='index.html'">Home</button>
+      <button onclick="window.location.href='Hotel.html'">Hotels</button>
+      <button onclick="window.location.href='taxies.html'">Taxis</button>
+      <button onclick="window.location.href='stay.html'">Stays</button>
+      <button onclick="window.location.href='guides.html'">Guides</button>
+      <button onclick="window.location.href='aboutus.html'">About Us</button>
+      <button onclick="window.location.href='help.html'">Help</button>
+    </div>
+  </div>
+
+  <!-- Main Image -->
+  <div id="image-container">
+    <img id="logo" src="C:\Users\admin\Desktop\html\happy valley.jpg" alt="Mussoorie">
+    <div id="overlay-text">MUSSOORIE</div>
+  </div>
+
+  <!-- Info Section -->
+  <div id="info">
+    Mussoorie is a hill station and a municipal board in the Dehradun district of the Indian state of Uttarakhand. It is about 35 kilometres from the state capital of Dehradun and 290 km north of the national capital of New Delhi. The hill station is in the foothills of the Garhwal Himalayan range. The adjoining town of Landour, which includes a military cantonment, is considered part of "greater Mussoorie", as are the townships Barlowganj and Jharipani.
+  </div>
+
+  <!-- Top Attractions Section -->
+  <div id="top5p">
+    <div class="top5-item">
+      <img src="C:\Users\admin\Desktop\html\dalaihill.jpg" alt="Dalai Hill">
+      <div class="text">
+        <h1><u>Dalai Hill</u></h1>
+        <p>This is Dalai Hill, a serene place offering panoramic views of Mussoorie and the surrounding mountains.</p>
+        <p class="stats">Cleanliness: Excellent | AQI: Good | Popularity: High</p>
+      </div>
+    </div>
+
+    <div class="top5-item">
+      <img src="C:\Users\admin\Desktop\html\mall road.jpg" alt="Mall Road">
+      <div class="text">
+        <h1><u>Mall Road</u></h1>
+        <p>Mall Road is the heart of Mussoorie, lined with shops, cafes, and offering a vibrant local culture.</p>
+        <p class="stats">Cleanliness: Very Good | AQI: Moderate | Popularity: High</p>
+      </div>
+    </div>
+
+    <div class="top5-item">
+      <img src="C:\Users\admin\Desktop\html\ratuti ki beli.jpg" alt="Rauto Ki Beli">
+      <div class="text">
+        <h1><u>Rauto Ki Beli</u></h1>
+        <p>Rauto Ki Beli is famous for its charming gardens and peaceful walks in nature.</p>
+        <p class="stats">Cleanliness: Good | AQI: Excellent | Popularity: Medium</p>
+      </div>
+    </div>
+  </div>
+</body>
+
+    <script>
+  // Arrays of possible values
+  const cleanlinessOptions = ["Bad", "Good", "Very Good", "Excellent"];
+  const aqiOptions = ["Poor", "Moderate", "Good", "Excellent"];
+  const popularityOptions = ["Low", "Medium", "High"];
+
+  // Select all elements with class 'stats'
+  const statsElements = document.querySelectorAll('.stats');
+
+  statsElements.forEach(stat => {
+    // Pick random values
+    const cleanliness = cleanlinessOptions[Math.floor(Math.random() * cleanlinessOptions.length)];
+    const aqi = aqiOptions[Math.floor(Math.random() * aqiOptions.length)];
+    const popularity = popularityOptions[Math.floor(Math.random() * popularityOptions.length)];
+
+    // Update text content
+    stat.textContent = `Cleanliness: ${cleanliness} | AQI: ${aqi} | Popularity: ${popularity}`;
+  });
+    </script>
+</html>

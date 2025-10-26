@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotels</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #f4f4f4, #e0f7fa);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    #navbar {
+      background: linear-gradient(90deg, #2E8B57, #3CB371);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    #buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 18px;
+      background: linear-gradient(145deg, #ffffff, #d0f0c0);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(145deg, #d0f0c0, #ffffff);
+      transform: scale(1.05);
+    }
+
+    /* Main Image */
+    #image-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 60vh;
+      margin-top: 70px; /* navbar height */
+      overflow: hidden;
+    }
+
+    #logo {
+      width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #overlay-text {
+      position: absolute;
+      font-family: 'Lobster', cursive;
+      font-size: 64px;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Info Section */
+    #info {
+      max-width: 90%;
+      margin: 50px auto;
+      padding: 20px;
+      font-size: 18px;
+      line-height: 1.6;
+      background: linear-gradient(145deg, #ffffff, #d0f0c0);
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Hotels Section */
+    #hotels-list {
+      max-width: 90%;
+      margin: 50px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .hotel-item {
+      display: flex;
+      background: linear-gradient(145deg, #ffffff, #c0f0ff);
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .hotel-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .hotel-item img {
+      width: 50%;
+      object-fit: cover;
+    }
+
+    .hotel-item .text {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hotel-item h1 {
+      font-family: 'Lobster', cursive;
+      font-size: 32px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hotel-item p {
+      font-size: 16px;
+      color: #555;
+      margin: 5px 0;
+    }
+
+    .hotel-item .stats {
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 10px;
+    }
+
+    /* Alternate layout for even items */
+    .hotel-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hotel-item {
+        flex-direction: column !important;
+        text-align: center;
+      }
+      .hotel-item img {
+        width: 100%;
+      }
+      .hotel-item .text {
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #overlay-text {
+        font-size: 36px;
+      }
+      .hotel-item h1 {
+        font-size: 28px;
+      }
+      .hotel-item p, .hotel-item .stats {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar">
+    <div id="buttons">
+    <button onclick="window.location.href='index.html'">Home</button>
+      <button onclick="window.location.href='Hotel.html'">Hotels</button>
+      <button onclick="window.location.href='taxies.html'">Taxis</button>
+      <button onclick="window.location.href='stay.html'">Stays</button>
+      <button onclick="window.location.href='guides.html'">Guides</button>
+      <button onclick="window.location.href='aboutus.html'">About Us</button>
+      <button onclick="window.location.href='help.html'">Help</button>
+    </div>
+  </div>
+
+  <!-- Main Image -->
+  <div id="image-container">
+    <img id="logo" src="C:\Users\admin\Desktop\html\homemain.jpg" alt="Hotels">
+    <div id="overlay-text">Stay</div>
+  </div>
+
+  <!-- Info Section -->
+  <div id="info">
+    Explore the best hotels in Mussoorie. Choose from luxury resorts, budget-friendly stays, and boutique hotels for a comfortable and memorable visit.
+  </div>
+
+  
+<!-- Hotels Section -->
+  <div id="hotels-list">
+    <div class="hotel-item">
+      <img src="C:\Users\admin\Desktop\html\homeone.jpg" alt="Hotel 1">
+      <div class="text">
+        <h1>Hill Cross Homestay</h1>
+        <p>A serene homestay in Mussoorie surrounded by deodar forests, offering valley views, warm hospitality, and homemade Garhwali food. Cozy wooden interiors, private balconies, and bonfire evenings create a perfect mountain escape. Close to Mall Road, it’s ideal for couples or families seeking peace and comfort amidst nature.</p>
+        <p class="stats">Price: $$$ | Rating: 4.8/5 | Demand: High</p>
+      </div>
+    </div>
+
+    <div class="hotel-item">
+      <img src="C:\Users\admin\Desktop\html\hometwo.jpg" alt="Hotel 2">
+      <div class="text">
+        <h1>The Misty Haven</h1>
+        <p>Experience Mussoories heritage in a colonial-style homestay near Landour. Spacious rooms, vintage decor, and garden verandas offer timeless comfort. Enjoy homemade meals, baked treats, and scenic trails nearby. Perfect for writers, couples, or solo travelers looking for tranquility and old-world charm in the Queen of Hills.</p>
+        <p class="stats">Price: $$ | Rating: 4.5/5 | Demand: Medium</p>
+      </div>
+    </div>
+
+    <div class="hotel-item">
+      <img src="C:\Users\admin\Desktop\html\homethree.jpg" alt="Hotel 3">
+      <div class="text">
+        <h1>Fire Cost Homestay</h1>
+        <p>A hillside Mussoorie homestay with stunning valley views, cozy rooms, and a sunny terrace. Enjoy home-cooked meals, starlit evenings, and local warmth. Minutes from Camel’s Back Road, it’s perfect for families or nature lovers seeking peaceful, scenic comfort away from the city’s bustle.</p>
+        <p class="stats">Price: $ | Rating: 4.2/5 | Demand: High</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
